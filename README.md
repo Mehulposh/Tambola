@@ -1,14 +1,15 @@
 # Housie Multiplayer
 
-## Run (Node 20.19+ or 22.12+)
+## Run (Node 22.12+, MongoDB)
     npm install
+    cp server/.env.example server/.env   # then set MONGODB_URI and JWT_SECRET
     npm test
     npm run dev:server   # terminal 1
     npm run dev:client   # terminal 2, then open the URL Vite prints
 
 ## Phases
 - [x] 1. Setup and ticket generator
-- [ ] 2. Authentication and profiles (needs MongoDB)
+- [x] 2. Authentication and profiles (needs MongoDB)
 - [ ] 3. Public/private rooms
 - [ ] 4. Game UI and manual marking
 - [ ] 5. Socket.IO multiplayer
@@ -23,3 +24,5 @@
 - To decide before Phase 7: tie policy, claim deadline, Four Corners rule.
   Proposed: first valid claim wins; claims open until the game ends;
   corners = first and last numbers of the top and bottom rows.
+
+JWT_SECRET: generate with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
