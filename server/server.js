@@ -1,10 +1,12 @@
-import express from 'express';
-import { generateTickets } from './services/ticketService.js';
+import mongoose from 'mongoose';
+import { createApp } from './app.js';
+import User from './models/User.js';
 
-const app = express();
-app.get('/api/health', (req, res) => res.json({ ok: true }));
-// Development preview only; Phase 3 replaces this with authorized, persisted tickets.
-app.get('/api/tickets/preview', (req, res) => res.json(generateTickets(1)[0]));
-
-const port = process.env.PORT || 4000;
-app.listen(port, () => console.log(`API on http://localhost:${port}`));
+const { MONGODB_URI, JWT_SECRET, PORT = 4000 } = process.env;
+if (!MONGODB_URI || !JWT_SECRET || JWT_SECRET.length < 32) {
+  console.error('Set MONGODB_URI and JWT_SECRET (32+ characters) in server/.env');
+  process.exit(1);
+}
+await mongoose.connect(MONGODB_URI);
+await User.init(); // make sure the unique email index exists
+createApp({ User, secret: JWT_SECRET }).listen(PORT, () => console.log(`API on http://localhost:${PORT}`));
