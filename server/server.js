@@ -1,6 +1,11 @@
 import mongoose from 'mongoose';
 import { createApp } from './app.js';
 import User from './models/User.js';
+import dotenv from 'dotenv'
+
+dotenv.config()
+
+
 
 const { MONGODB_URI, JWT_SECRET, PORT = 4000 } = process.env;
 if (!MONGODB_URI || !JWT_SECRET || JWT_SECRET.length < 32) {
